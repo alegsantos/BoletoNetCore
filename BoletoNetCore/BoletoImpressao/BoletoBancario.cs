@@ -381,6 +381,8 @@ namespace BoletoNetCore
 
             html.Replace("@PIXINSTRUCOES",
                 pixInstrucoes && !string.IsNullOrWhiteSpace(pixStr) ? GeraHtmlPixInstrucoes(pixStr) : string.Empty);
+            if (!string.IsNullOrEmpty(Boleto.ValorMoeda))
+                Boleto.ValorTitulo = 0;
 
             return html
                 .Replace("@CODIGOBANCO", Utils.FormatCode(Boleto.Banco.Codigo.ToString(), 3))
@@ -402,7 +404,7 @@ namespace BoletoNetCore
                 .Replace("@NOSSONUMERO", Boleto.NossoNumeroFormatado)
                 .Replace("@CARTEIRA", Boleto.CarteiraImpressaoBoleto)
                 .Replace("@ESPECIE", Boleto.EspecieMoeda)
-                .Replace("@QUANTIDADE", Boleto.QuantidadeMoeda == 0 ? "" : Boleto.QuantidadeMoeda.ToString())
+                .Replace("@QUANTIDADE", Boleto.QuantidadeMoeda.ToString())
                 .Replace("@VALORDOCUMENTO", Boleto.ValorMoeda)
                 .Replace("@=VALORDOCUMENTO", Boleto.ValorTitulo == 0 ? "" : Boleto.ValorTitulo.ToString("C", _culture))
                 .Replace("@DESCONTOS", !Boleto.ImprimirValoresAuxiliares || Boleto.ValorDesconto == 0 ? "" : Boleto.ValorDesconto.ToString("C", _culture))
@@ -695,4 +697,4 @@ namespace BoletoNetCore
             }
         }
     }
-}
+}

@@ -43,7 +43,7 @@ namespace BoletoNetCore
 
         public int CodigoMoeda { get; set; } = 9;
         public string EspecieMoeda { get; set; } = "R$";
-        public int QuantidadeMoeda { get; set; } = 0;
+        public decimal QuantidadeMoeda { get; set; } = 0m;
         public string ValorMoeda { get; set; } = string.Empty;
         public TipoMoeda TipoMoeda { get; set; } = TipoMoeda.REA;
 
@@ -289,4 +289,4 @@ namespace BoletoNetCore
 
         }
     }
-}
+}

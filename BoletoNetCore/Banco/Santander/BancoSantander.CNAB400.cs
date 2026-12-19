@@ -108,7 +108,7 @@ namespace BoletoNetCore
                 reg.Adicionar(TTiposDadoEDI.ediAlphaAliDireita______, 0022, 008, 0, boleto.Banco.Beneficiario.Codigo, '0');
                 reg.Adicionar(TTiposDadoEDI.ediAlphaAliDireita______, 0030, 008, 0, boleto.Banco.Beneficiario.CodigoTransmissao.Substring(boleto.Banco.Beneficiario.CodigoTransmissao.Length - 8), '0');
                 reg.Adicionar(TTiposDadoEDI.ediAlphaAliEsquerda_____, 0038, 025, 0, boleto.NumeroControleParticipante, ' ');
-                reg.Adicionar(TTiposDadoEDI.ediAlphaAliDireita______, 0063, 008, 0, boleto.NossoNumero.ToString().Substring(boleto.NossoNumero.Length - 8), '0');
+                reg.Adicionar(TTiposDadoEDI.ediAlphaAliDireita______, 0063, 008, 0, (boleto.NossoNumero + boleto.NossoNumeroDV).ToString().Substring((boleto.NossoNumero + boleto.NossoNumeroDV).Length - 8), '0');
                 if (boleto.ValorDesconto2 == 0)
                 {
                     reg.Adicionar(TTiposDadoEDI.ediAlphaAliEsquerda_____, 0071, 006, 0, "0", '0');
@@ -191,8 +191,7 @@ namespace BoletoNetCore
                 // 383     = Identificador do complemento: "I" indica uso de conta cobrança com 10 posições
                 // 384-385 = Complemento da conta cobrança: 9º dígito da conta + dígito verificador (CCCCCCCCC-D)
                 reg.Adicionar(TTiposDadoEDI.ediAlphaAliEsquerda_____, 0383, 001, 0, 'I', ' ');
-                reg.Adicionar(TTiposDadoEDI.ediNumericoSemSeparador_, 0384, 002, 0, boleto.Banco.Beneficiario.ContaBancaria.Conta.Right(1) + boleto.Banco.Beneficiario.ContaBancaria.DigitoConta, '0');
-
+                reg.Adicionar(TTiposDadoEDI.ediAlphaAliEsquerda_____, 0384, 002, 0, (boleto.Banco.Beneficiario.ContaBancaria.Conta + boleto.Banco.Beneficiario.ContaBancaria.DigitoConta).Substring((boleto.Banco.Beneficiario.ContaBancaria.Conta + boleto.Banco.Beneficiario.ContaBancaria.DigitoConta).Length - 2), ' ');
                 reg.Adicionar(TTiposDadoEDI.ediAlphaAliEsquerda_____, 0386, 006, 0, string.Empty, ' ');
                 // Posições 392-393: Número de dias para protesto ("00" quando a 1ª instrução não é "06") - Manual H7800 CNAB400 Santander
                 reg.Adicionar(TTiposDadoEDI.ediNumericoSemSeparador_, 0392, 002, 0, DiasProtestoCNAB400(boleto), '0');
@@ -225,6 +224,15 @@ namespace BoletoNetCore
                     return "06";
                 case TipoEspecieDocumento.LC:
                     return "07";
+                // Códigos adicionais (ajuste local)
+                case TipoEspecieDocumento.ND:
+                    return "13";
+                case TipoEspecieDocumento.DD:
+                    return "15";
+                case TipoEspecieDocumento.EC:
+                    return "16";
+                case TipoEspecieDocumento.BP:
+                    return "18";
                 default:
                     return ((int)especieDocumento).ToString("00");
             }
@@ -450,4 +458,4 @@ namespace BoletoNetCore
         #endregion
 
     }
-}
+}
